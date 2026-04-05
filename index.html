@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Boss 🎉</title>
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #e9ecc0, #accfb4);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      margin-top: 30px;
+      padding: 10px;
+    }
+
+    h1 {
+      color: #333;
+      font-size: 28px;
+    }
+
+    .boss-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: opacity 0.5s ease;
+    }
+
+    .gift-container {
+      margin: 30px auto 0 auto;
+      position: relative;
+      display: block;
+      width: 220px;
+      height: 220px;
+      cursor: pointer;
+    }
+
+    .gift, .cake {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .cake {
+      opacity: 0;
+    }
+
+    .show-cake .gift {
+      opacity: 0;
+    }
+
+    .show-cake .cake {
+      opacity: 1;
+    }
+
+    .message {
+      margin-top: 180px;
+      font-size: 16px;
+      color: #444;
+      padding: 0 10px;
+    }
+
+    .instruction {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #555;
+      font-style: italic;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-style: italic;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 22px;
+      }
+
+      .boss-img {
+        width: 140px;
+        height: 140px;
+      }
+
+      .gift-container {
+        width: 180px;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1>🎂 Happy Birthday, Sir Ronald! 🎂</h1>
+    
+
+    <img id="bossImg" src="boss.jpg" alt="Boss" class="boss-img">
+
+    <div class="gift-container" id="giftBox">
+      <img src="gift.png" alt="Gift" class="gift">
+      <img src="cake.png" alt="Cake" class="cake">
+    </div>
+
+    <div class="instruction">🎁 Click the gift to reveal the surprise! 🎉</div>
+
+    <div class="message">
+      Wishing you another year of success, good health, and more well-deserved coffee ☕ or international travel breaks? (Tas sama mo kami sir haha) 😄🎉<br>
+      Thank you for being a <b>great leader</b> and <b>inspiration</b> to all of us. Enjoy your special day, Sir! 🎉
+    </div>
+
+    <div class="footer">
+       — From your team. Team? eehh tatlo lang naman tayo sa office! 😄😄<br>
+       <b>Lady & Maya</b>
+    </div>
+  </div>
+
+  <script>
+    // Gift box click
+    const giftBox = document.getElementById("giftBox");
+    const music = document.getElementById("bg-music");
+
+    giftBox.addEventListener("click", () => {
+      giftBox.classList.toggle("show-cake");
+      music.play();
+      confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+    });
+
+    // Boss image automatic slideshow
+    const bossImages = ["boss1.jpg", "boss2.jpg", "boss3.jpg"];
+    let currentBoss = 0;
+    const bossImg = document.getElementById("bossImg");
+
+    setInterval(() => {
+      currentBoss = (currentBoss + 1) % bossImages.length;
+      bossImg.src = bossImages[currentBoss];
+    }, 3000); // change every 3 seconds
+  </script>
+
+</body>
+</html>
